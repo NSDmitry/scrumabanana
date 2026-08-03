@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "jira": {
+      "command": "uvx",
+      "args": [
+        "mcp-atlassian",
+        "--jira-url", "${JIRA_BASE_URL}",
+        "--jira-personal-token", "${JIRA_PERSONAL_TOKEN}",
+        "--enabled-tools", "jira_search,jira_get_issue,jira_get_issue_comments,jira_get_all_agile_boards,jira_get_sprints,jira_get_board_issues"
+      ]
+    },
+    "gitlab": {
+      "command": "npx",
+      "args": ["-y", "@zereight/mcp-gitlab"],
+      "env": {
+        "GITLAB_API_URL": "${GITLAB_API_URL}",
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "${GITLAB_PERSONAL_ACCESS_TOKEN}",
+        "GITLAB_READ_ONLY_MODE": "true",
+        "USE_PIPELINE": "true"
+      }
+    }
+  }
+}

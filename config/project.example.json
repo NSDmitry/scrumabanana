@@ -1,0 +1,145 @@
+{
+  "$schema_version": "2",
+  "description": "Скопируй в config/project.json и заполни под свой Jira/GitLab. ID кастомных полей у каждого инстанса Jira свои - найти их можно запросом jira_search с fields=*all по любой задаче.",
+  "jira": {
+    "base_url": "https://jira.example.com",
+    "project_key": "PROJ",
+    "board_id": 1,
+    "goal_label": "goal",
+    "mobile_stacks": [
+      "Mobile"
+    ],
+    "ticket_regex": "PROJ-\\d+",
+    "fields": {
+      "sprint": "customfield_10005",
+      "stack": "customfield_10100",
+      "qa_engineer": "customfield_10101",
+      "category": "customfield_10102"
+    },
+    "categories": {
+      "goal_kr": "Goal (KR)",
+      "not_set": "— не задано"
+    },
+    "statuses": {
+      "done": [
+        "Done",
+        "Closed"
+      ],
+      "mobile_done_extra": [
+        "Ready to Prod"
+      ],
+      "dev": [
+        "In Progress"
+      ],
+      "code_review": [
+        "Code Review"
+      ],
+      "ready_to_test": [
+        "Ready to Test"
+      ],
+      "test": [
+        "Test"
+      ],
+      "ready_to_prod": [
+        "Ready to Prod"
+      ],
+      "idle": [
+        "Backlog",
+        "To Do"
+      ],
+      "active": [
+        "In Progress",
+        "Code Review"
+      ],
+      "test_passed": [
+        "Ready to Prod",
+        "Done",
+        "Closed"
+      ],
+      "pipeline": [
+        "In Progress",
+        "Code Review",
+        "Ready to Test",
+        "Test"
+      ],
+      "cancelled": "Cancelled"
+    },
+    "status_rank": {
+      "Backlog": 0,
+      "To Do": 0,
+      "In Progress": 1,
+      "Code Review": 2,
+      "Ready to Test": 3,
+      "Test": 4,
+      "Ready to Prod": 5,
+      "Done": 6,
+      "Closed": 6
+    }
+  },
+  "work_hours": {
+    "utc_offset_hours": 0,
+    "start_hour": 10,
+    "end_hour": 19,
+    "description": "Рабочий день пн-пт. Используется в scripts/jira_time.py для расчёта времени в статусах."
+  },
+  "gitlab": {
+    "host": "https://gitlab.example.com",
+    "host_aliases": [],
+    "ticket_sources": [
+      "commit.message",
+      "commit.title",
+      "mr.title",
+      "mr.source_branch",
+      "mr.description"
+    ],
+    "working_day_window": {
+      "start_hour": 10,
+      "end_hour": 10,
+      "description": "Окно сбора git-активности: вчера 10:00 -> сегодня 10:00."
+    },
+    "after_hours_threshold": {
+      "evening_after": "19:00",
+      "morning_before": "09:00"
+    },
+    "projects": {
+      "group/backend": {
+        "stack": "Backend"
+      },
+      "group/frontend": {
+        "id": 42,
+        "stack": "Frontend",
+        "default_branch": "main"
+      }
+    }
+  },
+  "_team_order": "Порядок = порядок вывода в отчётах. Роль dev попадает в git-сверку, qa - только в Jira-метрики.",
+  "team": [
+    {
+      "jira_username": "jdoe",
+      "gitlab_username": "jdoe",
+      "gitlab_user_id": 1,
+      "display_name": "Jane Doe",
+      "stack": "Backend",
+      "role": "dev",
+      "primary_projects": [
+        "group/backend"
+      ]
+    },
+    {
+      "jira_username": "asmith",
+      "gitlab_username": "asmith",
+      "gitlab_user_id": 2,
+      "display_name": "Alex Smith",
+      "stack": "Frontend",
+      "role": "dev",
+      "primary_projects": [
+        "group/frontend"
+      ]
+    },
+    {
+      "jira_username": "qa1",
+      "display_name": "QA Engineer",
+      "role": "qa"
+    }
+  ]
+}

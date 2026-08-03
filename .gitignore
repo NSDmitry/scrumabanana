@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.idea/
+.obsidian/
+__pycache__/
+*.pyc
+output/
+
+# Локальная конфигурация - ростер команды, внутренние хосты, ID кастомных полей
+config/project.json
+
+# Локальные настройки Claude Code - содержат токены в env-блоке
+.claude/settings.local.json

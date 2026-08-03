@@ -1,0 +1,10 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "Write(/tmp/digest_gitlab_*.json)",
+      "Write(/tmp/digest_data.json)",
+      "Write(/tmp/goal_extras.json)"
+    ]
+  }
+}

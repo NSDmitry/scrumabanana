@@ -1,0 +1,23 @@
+{
+  "env": {
+    "JIRA_BASE_URL": "https://jira.example.com",
+    "JIRA_PERSONAL_TOKEN": "<jira personal access token>",
+    "GITLAB_API_URL": "https://gitlab.example.com/api/v4",
+    "GITLAB_PERSONAL_ACCESS_TOKEN": "<gitlab personal access token, scope: read_api>"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(jq:*)",
+      "Read(//tmp/**)",
+      "mcp__jira__jira_search",
+      "mcp__jira__jira_get_issue",
+      "mcp__jira__jira_get_board_issues",
+      "mcp__gitlab__list_commits",
+      "mcp__gitlab__list_merge_requests",
+      "mcp__gitlab__get_merge_request",
+      "mcp__gitlab__get_merge_request_approval_state",
+      "mcp__gitlab__mr_discussions"
+    ]
+  }
+}
