@@ -2,6 +2,8 @@
 
 **Spot the banana skins before your team steps on them.**
 
+<img width="2560" height="1704" alt="velocity" src="https://github.com/user-attachments/assets/9243bfad-fd19-41a1-8423-f016e99ee299" />
+
 Аналитика спринтов через Claude Code: MCP-серверы Jira и GitLab плюс набор слэш-команд, которые собирают отчёты по спринту, ежедневные сводки, ретро-материалы, профили разработчиков и тренды по velocity.
 
 Всё работает **только на чтение** - никаких изменений в Jira и GitLab скрипты не вносят.
