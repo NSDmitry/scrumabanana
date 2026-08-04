@@ -1,6 +1,6 @@
 ---
 name: velocity-trends
-description: Построить сводный трендовый отчёт по всем доступным спринтам из output/sprint-review/sprint{N}.json. Сохраняет в output/velocity-trends/trends-YYYY-MM-DD.md. Только чтение. Запускать когда пользователь пишет /velocity-trends, "тренды спринтов", "динамика спринтов", "velocity trends", "velocity".
+description: Построить сводный трендовый отчёт по всем доступным спринтам из output/sprint-review/sprint{N}.json. Сохраняет в output/velocity-trends/trends-YYYY-MM-DD.{md,html,png}. Только чтение. Запускать когда пользователь пишет /velocity-trends, "тренды спринтов", "динамика спринтов", "velocity trends", "velocity".
 ---
 
 # /velocity-trends
@@ -9,13 +9,14 @@ description: Построить сводный трендовый отчёт п�
 
 Читает структурированные `output/sprint-review/sprint*.json` (от `/sprint-review`) и `output/daily_digest/report*.json` (для траектории цели) - **никакого парсинга markdown**.
 
-Пайплайн = 2 Python-скрипта. Никаких subagent'ов, никакого нарратива - всё детерминированно.
+Пайплайн = 3 Python-скрипта. Никаких subagent'ов, никакого нарратива - всё детерминированно.
 
 ## Пайплайн
 
 ```
 1. trends_process.py — scan sprint*.json → /tmp/trends_data.json
 2. trends_render.py  — /tmp/trends_data.json → output/velocity-trends/trends-{TODAY}.md
+3. trends_image.py   — /tmp/trends_data.json → output/velocity-trends/trends-{TODAY}.{html,png}
 ```
 
 ## Шаг 1 - Процессинг
@@ -68,10 +69,22 @@ python3 scripts/trends_render.py
 11. 💡 Рекомендация capacity (часы оценки как основная единица, задачи как справочная; буфер если inflow высокий)
 12. 🔍 Ключевые наблюдения (готовый список insights)
 
+## Шаг 3 - Картинка
+
+```bash
+python3 scripts/trends_image.py
+```
+
+Пишет самодостаточный `trends-{TODAY}.html` (данные и рендер графиков inline, без CDN) и снимает с него `trends-{TODAY}.png` через headless Chrome - дашборд-плитка для README: 5 KPI, графики velocity / predictability / inflow-rollover / KTLO-flow efficiency, плашки insights.
+
+Высота PNG подгоняется под контент (Chrome вызывается дважды: `--dump-dom` за высотой, потом скриншот), поэтому число insights на кадрирование не влияет.
+
+Если Chrome не найден - шаг не падает: HTML остаётся, PNG пропускается с предупреждением. `--no-png` отключает скриншот явно, `--self-check` гоняет проверку сборки данных.
+
 ## Итог
 
 Сообщи пользователю:
-- Путь к `.md`
+- Путь к `.md` и к `.png`
 - Диапазон спринтов (Sprint X-Y) и количество в базе
 - Capacity recommendation на следующий спринт (часы + задачи)
 - 2-3 главных insight из секции 12
@@ -83,3 +96,4 @@ python3 scripts/trends_render.py
 - Названия статусов и категорий берутся из `config/project.json`
 - Список правил для insights → `scripts/trends_process.py`
 - Шаблон отчёта и форматирование → `scripts/trends_render.py`
+- Шаблон картинки (HTML/CSS/SVG) → `scripts/trends_image.py`

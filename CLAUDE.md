@@ -33,9 +33,9 @@ python3 scripts/config.py --mcp
 | Daily Digest | `/daily-digest` | `output/daily_digest/reportYYYY-MM-DD.{md,json}` |
 | Sprint Retro | `/sprint-retro [N]` | `output/sprint-retro/retroN.md` |
 | Dev Profile | `/dev-profile <имя>` | `output/dev-profile/<user>-YYYY-MM-DD.md` |
-| Velocity Trends | `/velocity-trends` | `output/velocity-trends/trends-YYYY-MM-DD.md` |
+| Velocity Trends | `/velocity-trends` | `output/velocity-trends/trends-YYYY-MM-DD.{md,html,png}` |
 
-Архитектура одинаковая: агент дирижирует, логика в Python. `*_process.py` разбирает сырой Jira-ответ в JSON, `*_render.py` рендерит markdown. Агент дописывает только нарративные секции по маркерам `<!-- AGENT_*_HERE -->` и не пересчитывает числа.
+Архитектура одинаковая: агент дирижирует, логика в Python. `*_process.py` разбирает сырой Jira-ответ в JSON, `*_render.py` рендерит markdown, `trends_image.py` дополнительно собирает HTML-дашборд и снимает с него PNG через headless Chrome. Агент дописывает только нарративные секции по маркерам `<!-- AGENT_*_HERE -->` и не пересчитывает числа.
 
 ## Jira: что нужно знать
 
